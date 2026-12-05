@@ -28,6 +28,10 @@ PATTERNS = [
     r"duly authorized",
     r"item\s*\d\.\d\d",          # item headers like ITEM 5.02
     r"table of contents",
+    r"emerging growth company",
+    r"check the appropriate box",
+    r"cover page interactive data file",
+    r"inline xbrl",
 ]
 BOILER = re.compile("|".join(PATTERNS), re.I)
 
