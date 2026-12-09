@@ -25,7 +25,21 @@ sampled-sentence counts (a few dozen per filing) make single scores noisy.
 - `edgar/client.py` - polite EDGAR client (declared UA, ~8 req/s cap, cached downloads)
 - `fetch_sample.py` - last 5 8-Ks per watchlist ticker -> `data/` + `data/filings.csv`
 - `score_filings.py` - sentence-level finbert scoring -> `data/scores.csv` (resumable)
-- `figures.py` - joins scores to filing dates, writes `report/figures/filing_tone.png`
+- `score_sentences.py` - per-sentence scores + boilerplate flags -> `data/sentences.csv`,
+  `data/scores_nobp.csv`, `report/boilerplate.md`
+- `reflag.py` - re-derives boilerplate flags after a PATTERNS change, no rescoring
+- `fetch_10q.py` / `score_10q.py` - 10-Q pilot under `data/tenq/` (see below)
+- `figures.py`, `figures_news.py`, `figures_10q.py` - the report figures
+
+## Two form types, kept separate
+
+8-Ks and 10-Qs are scored with the same pipeline but stored, compared and
+plotted separately, and that is deliberate. The pilot (`report/tenq_pilot.md`)
+showed the text mixes differ too much for one scale: boilerplate is 44% of
+the sampled 8-K sentences but ~6% of 10-Q sentences, and 10-Q tone runs far
+more negative because risk-factor language dominates. Merging both forms
+into one timeline would read a change in filing mix as a change in tone.
+Compare 8-K to 8-K and 10-Q to 10-Q, never across.
 
 ## Data
 
