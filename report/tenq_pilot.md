@@ -19,3 +19,9 @@ Findings:
 Limits: keyword boilerplate detection (both directions); 200-sentence even
 sample per filing, not full-text; finbert tone only - no claim any of this
 predicts returns; 29 filings is a pilot, not a sample to generalize from.
+
+Sampling-bias check (full_vs_sample.csv): the five smallest filings
+(238-394 sentences) were also scored in full. The 200-sentence even sample
+moves a single filing's tone by up to +/-0.037 (mean |diff| 0.021), always
+preserving sign and rough magnitude; boilerplate-share estimates are stable
+to within 0.02. Treat any single 10-Q score as noisy at the +/-0.03 level.
