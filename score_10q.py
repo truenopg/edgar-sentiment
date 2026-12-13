@@ -24,7 +24,8 @@ def main() -> None:
         print(f"resume: {len(done)} filings already scored")
     for f in sorted(TENQ.glob("*.txt")):
         ticker, acc = f.stem.split("_", 1)
-        if acc in done:
+        done_norm = {d.replace("-", "") for d in done}
+        if acc.replace("-", "") in done_norm:
             continue
         sents = sentences(f.read_text())
         new = []

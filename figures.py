@@ -21,7 +21,7 @@ for r in scores:
         by_ticker.setdefault(r["ticker"], []).append((d, float(r["sentiment"])))
 
 tickers = sorted(by_ticker)
-fig, axes = plt.subplots(2, 5, figsize=(16, 6), sharex=False, sharey=True)
+fig, axes = plt.subplots(3, 5, figsize=(16, 9), sharex=False, sharey=True)
 fig.suptitle("finbert tone of recent 8-K filings (mean P(pos) - P(neg) over sentences)")
 for ax, t in zip(axes.flat, tickers):
     pts = sorted(by_ticker[t])

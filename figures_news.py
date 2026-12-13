@@ -32,7 +32,7 @@ for (t, acc), rs in by.items():
         rows.append((t, datetime.strptime(d, "%Y-%m-%d"), tone(rs), tone(news)))
 
 tickers = sorted({r[0] for r in rows})
-fig, axes = plt.subplots(2, 5, figsize=(16, 6), sharey=True)
+fig, axes = plt.subplots(3, 5, figsize=(16, 9), sharey=True)
 fig.suptitle("8-K tone: all sentences vs news-only (legal boilerplate removed)")
 for ax, t in zip(axes.flat, tickers):
     pts = sorted(r for r in rows if r[0] == t)

@@ -12,17 +12,24 @@ WATCHLIST = ["AAPL", "MSFT", "JPM", "XOM", "NVDA",
              "TSLA", "AMZN", "META", "JNJ", "BA"]
 OUT = Path("data/tenq")
 
+def _rename_legacy_cache() -> None:
+    """Early pilot fetches wrote dashed-accession names; the client cache
+    uses no-dash. Rename once so cached texts are reused."""
+    for p in OUT.glob("*.txt"):
+        ticker, acc = p.stem.split("_", 1)
+        if "-" in acc:
+            p.rename(OUT / f"{ticker}_{acc.replace('-', '')}.txt")
+
+
 if __name__ == "__main__":
     OUT.mkdir(exist_ok=True)
+    _rename_legacy_cache()
     rows = []
     for t in WATCHLIST:
         for f in recent_filings(t, form="10-Q", limit=3):
-            dest = OUT / f"{f['ticker']}_{f['accession']}.txt"
-            if dest.exists():
-                text = dest.read_text()
-            else:
-                text = filing_text(f)
-                dest.write_text(text)
+            # cache lands directly in data/tenq/ so the 8-K scorer never
+            # picks 10-Qs up from the shared top-level cache
+            text = filing_text(f, subdir="tenq")
             rows.append({"ticker": f["ticker"], "accession": f["accession"],
                          "date": f["date"]})
             print(f"{f['ticker']:5s} {f['date']}  {len(text):8d} chars")

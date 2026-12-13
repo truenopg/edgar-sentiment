@@ -78,10 +78,12 @@ def html_to_text(html: str) -> str:
     return re.sub(r"\s+", " ", text).strip()
 
 
-def filing_text(filing: dict) -> str:
+def filing_text(filing: dict, subdir: str = "") -> str:
     cik_int = int(ticker_to_cik(filing["ticker"]))
     acc_nodash = filing["accession"].replace("-", "")
-    cache = DATA / f"{filing['ticker']}_{acc_nodash}.txt"
+    cache_dir = DATA / subdir if subdir else DATA
+    cache_dir.mkdir(exist_ok=True)
+    cache = cache_dir / f"{filing['ticker']}_{acc_nodash}.txt"
     if cache.exists():
         return cache.read_text()
     url = _DOC.format(cik_int=cik_int, acc_nodash=acc_nodash, doc=filing["primary_doc"])

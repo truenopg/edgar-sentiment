@@ -1,7 +1,7 @@
 # edgar-sentiment
 
 Tracks the tone of SEC filings over time. Downloads recent 8-Ks from EDGAR
-for a 10-company watchlist, scores every sentence with finbert
+for a 15-company watchlist, scores every sentence with finbert
 (ProsusAI/finbert, finance-tuned BERT), and plots each filing's mean
 P(positive) - P(negative).
 
@@ -24,6 +24,7 @@ sampled-sentence counts (a few dozen per filing) make single scores noisy.
 
 - `edgar/client.py` - polite EDGAR client (declared UA, ~8 req/s cap, cached downloads)
 - `fetch_sample.py` - last 5 8-Ks per watchlist ticker -> `data/` + `data/filings.csv`
+- `fetch_more.py` - adds tickers to the 8-K sample without re-downloading
 - `score_filings.py` - sentence-level finbert scoring -> `data/scores.csv` (resumable)
 - `score_sentences.py` - per-sentence scores + boilerplate flags -> `data/sentences.csv`,
   `data/scores_nobp.csv`, `report/boilerplate.md`
