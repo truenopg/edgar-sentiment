@@ -1,7 +1,7 @@
 # edgar-sentiment
 
 Tracks the tone of SEC filings over time. Downloads recent 8-Ks from EDGAR
-for a 15-company watchlist, scores every sentence with finbert
+for a 15-company watchlist, scores sampled text fragments with FinBERT
 (ProsusAI/finbert, finance-tuned BERT), and plots each filing's mean
 P(positive) - P(negative).
 
@@ -9,8 +9,8 @@ P(positive) - P(negative).
 
 ## What it shows
 
-Most filings score near zero: 8-K language is legal boilerplate and finbert
-reads it as neutral. The interesting cases are the outliers, e.g. JNJ's
+Many 8-Ks score near zero. The keyword filter flags some standard legal and
+cover-page text, but the score still depends on the mix of sampled text. The interesting cases are the outliers, e.g. JNJ's
 strongly negative late-July filing or JPM's negative mid-October one -
 worth reading the filing to see what was actually disclosed.
 
@@ -30,17 +30,20 @@ sampled-sentence counts (a few dozen per filing) make single scores noisy.
   `data/scores_nobp.csv`, `report/boilerplate.md`
 - `reflag.py` - re-derives boilerplate flags after a PATTERNS change, no rescoring
 - `fetch_10q.py` / `score_10q.py` - 10-Q pilot under `data/tenq/` (see below)
-- `figures.py`, `figures_news.py`, `figures_10q.py` - the report figures
+- `figures.py`, `figures_news.py`, `figures_10q.py` - the general report figures
+- `audit_10q_sections.py` / `figures_meta_sections.py` - [Meta section audit](report/meta_sections.md)
 
 ## Two form types, kept separate
 
 8-Ks and 10-Qs are scored with the same pipeline but stored, compared and
 plotted separately, and that is deliberate. The pilot (`report/tenq_pilot.md`)
-showed the text mixes differ too much for one scale: boilerplate is 44% of
-the sampled 8-K sentences but ~6% of 10-Q sentences, and 10-Q tone runs far
-more negative because risk-factor language dominates. Merging both forms
-into one timeline would read a change in filing mix as a change in tone.
-Compare 8-K to 8-K and 10-Q to 10-Q, never across.
+found that the keyword filter flagged about 6% of 10-Q fragments per filing on
+average, versus about 40% in the current 8-K sample. These percentages are
+filter hit rates, not measured shares of legal text. The
+[Meta section audit](report/meta_sections.md) shows why that distinction matters:
+risk-factor text can score negatively while rarely matching the keyword filter.
+A pooled timeline can mistake changes in the mix of forms or sections for
+changes in tone.
 
 ## Data
 

@@ -5,23 +5,23 @@ boilerplate pipeline as the 8-K sample, max 200 evenly-sampled sentences per
 filing (10-Qs run thousands - the cap is the pilot's main limit).
 
 Findings:
-- Boilerplate share is ~6% in 10-Qs vs 44% in the 8-K sample. The legal
-  blocks that dominate 8-Ks barely register here, so the news-only
-  correction barely moves the score (avg |shift| 0.0036 vs headline
-  shifts in the 8-K sample). The boilerplate problem is an 8-K artifact.
-- 10-Q tone is far more negative overall (META -0.22, MSFT -0.15, NVDA
-  -0.10 avg) than 8-K tone: risk-factor and legal-hedge language is the
-  bulk of a 10-Q, and finbert reads hedged caution as negative. JPM and
-  TSLA are the only mildly positive ones in this sample.
-- So cross-form tone comparison is not apples to apples: an 8-K score and
-  a 10-Q score measure different text mixes, not different news.
+- The keyword flag covers about 6% of sampled 10-Q fragments per filing on
+  average, versus 44% in the original 50-filing 8-K comparison (40% in the
+  expanded 75-filing sample). The mean absolute change in 10-Q tone when
+  dropping flagged fragments is 0.0036. These are filter hit rates, not a
+  measurement of all legal text.
+- Whole-filing tone is more negative in this 10-Q sample than in the 8-K
+  sample. This comparison does not identify the cause. In the separate
+  [Meta section audit](meta_sections.md), risk factors score more negatively
+  than management discussion in each of three filings, despite a low flag rate.
 
 Limits: keyword boilerplate detection (both directions); 200-sentence even
 sample per filing, not full-text; finbert tone only - no claim any of this
 predicts returns; 29 filings is a pilot, not a sample to generalize from.
 
-Sampling-bias check (full_vs_sample.csv): the five smallest filings
-(238-394 sentences) were also scored in full. The 200-sentence even sample
-moves a single filing's tone by up to +/-0.037 (mean |diff| 0.021), always
-preserving sign and rough magnitude; boilerplate-share estimates are stable
-to within 0.02. Treat any single 10-Q score as noisy at the +/-0.03 level.
+Sampling-sensitivity check ([CSV](../data/tenq/full_vs_sample.csv)): the five
+shortest cached filings (238–394 eligible fragments) were scored without the
+cap, using the same text splitter and length filters. The 200-fragment score
+changed by up to 0.0371 in absolute terms (mean 0.0206); the sign stayed the
+same in these five cases. The largest change in keyword flag share was 0.02.
+This is a check on five short filings, not an error bound for the full sample.
