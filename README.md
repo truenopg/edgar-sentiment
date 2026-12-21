@@ -31,7 +31,7 @@ sampled-sentence counts (a few dozen per filing) make single scores noisy.
 - `reflag.py` - re-derives boilerplate flags after a PATTERNS change, no rescoring
 - `fetch_10q.py` / `score_10q.py` - 10-Q pilot under `data/tenq/` (see below)
 - `figures.py`, `figures_news.py`, `figures_10q.py` - the general report figures
-- `audit_10q_sections.py` / `figures_meta_sections.py` - [Meta section audit](report/meta_sections.md)
+- `audit_10q_sections.py` / `figures_meta_sections.py` - [Meta](report/meta_sections.md) and [Tesla](report/tesla_sections.md) section audits
 
 ## Two form types, kept separate
 

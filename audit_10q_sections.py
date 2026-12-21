@@ -1,7 +1,7 @@
-"""Compare cached FinBERT sentence scores by section for the three Meta 10-Qs.
+"""Compare cached FinBERT sentence scores by section by issuer.
 
 These are post-strata of an existing 200-fragment sample, not new inference
-or a fresh sample from each section. The body-anchor checks are Meta-specific.
+or a fresh sample from each section. Body-anchor checks are issuer-specific.
 """
 import argparse
 from collections import Counter, defaultdict
@@ -20,14 +20,25 @@ HEADINGS = (
 )
 
 
+BODY_PREFIX = r"\bTable of Contents\s+"
+META_ANCHORS = {name: BODY_PREFIX + heading + r"\b" for name, heading in HEADINGS}
+TESLA_ANCHORS = {
+    **META_ANCHORS,
+    "risk_factors": r"\bItem 1A\. Risk Factors(?= Our operations and financial results)",
+    "risk_end": (r"\bItem 2\. Unregistered Sales of Equity Securities and Use of Proceeds"
+                 r"(?= None\. Item 3\. Defaults Upon Senior Securities)"),
+}
+ISSUER_ANCHORS = {"META": META_ANCHORS, "TSLA": TESLA_ANCHORS}
+
+
 def accession_key(accession):
     return accession.replace("-", "")
 
 
-def section_ranges(text):
+def section_ranges(text, ticker="META"):
     hits = {}
-    for name, heading in HEADINGS:
-        matches = list(re.finditer(r"\bTable of Contents\s+" + heading + r"\b", text, re.I))
+    for name, pattern in ISSUER_ANCHORS[ticker].items():
+        matches = list(re.finditer(pattern, text, re.I))
         if len(matches) != 1:
             raise ValueError(f"expected one body anchor for {name}, found {len(matches)}")
         hits[name] = matches[0]
@@ -71,19 +82,19 @@ def load(path):
         return list(csv.DictReader(handle))
 
 
-def audit():
+def audit(ticker="META"):
     cache = defaultdict(list)
     for row in load(TENQ / "sentences_10q.csv"):
         cache[(row["ticker"], accession_key(row["accession"]))].append(row)
-    metadata = sorted((r for r in load(TENQ / "filings_10q.csv") if r["ticker"] == "META"),
+    metadata = sorted((r for r in load(TENQ / "filings_10q.csv") if r["ticker"] == ticker),
                       key=lambda row: row["date"])
     if len(metadata) != 3 or len({r["accession"] for r in metadata}) != 3:
-        raise ValueError("expected the three Meta filings in the frozen pilot")
+        raise ValueError(f"expected three filings for {ticker} in the frozen pilot")
     summary = []
     for filing in metadata:
         key = filing["ticker"], accession_key(filing["accession"])
         text = (TENQ / f"{key[0]}_{key[1]}.txt").read_text()
-        ranges = section_ranges(text)
+        ranges = section_ranges(text, ticker)
         spans = sampled_spans(text)
         scores = cache[key]
         if len(spans) != len(scores) or any(text[a:b] != row["text"]
@@ -103,10 +114,12 @@ def audit():
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--out", type=Path, default=TENQ / "meta_section_audit.csv")
+    parser.add_argument("--ticker", choices=ISSUER_ANCHORS, default="META")
+    parser.add_argument("--out", type=Path)
     args = parser.parse_args()
-    rows = audit()
-    with args.out.open("w", newline="") as handle:
+    rows = audit(args.ticker)
+    out = args.out or TENQ / ("meta_section_audit.csv" if args.ticker == "META" else "tesla_section_audit.csv")
+    with out.open("w", newline="") as handle:
         writer = csv.DictWriter(handle, fieldnames=rows[0], lineterminator="\n")
         writer.writeheader()
         writer.writerows(rows)

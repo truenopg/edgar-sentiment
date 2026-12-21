@@ -32,3 +32,28 @@ class SectionAuditTest(unittest.TestCase):
             totals[key] = totals.get(key, 0) + row["n"]
         self.assertEqual(list(totals.values()), [200, 200, 200])
         self.assertEqual({r["section"] for r in rows}, {"mda", "risk_factors", "other", "boundary_overlap"})
+
+    def test_tesla_requires_body_context_not_toc_or_inline_reference(self):
+        from audit_10q_sections import TENQ
+
+        path = sorted(TENQ.glob("TSLA*.txt"))[0]
+        text = path.read_text()
+        ranges = section_ranges(text, "TSLA")
+        start, end = ranges["risk_factors"]
+        self.assertTrue(text[start:end].lstrip().startswith("Our operations"))
+        without_body_anchor = text.replace("FACTORS Our operations", "FACTORS Changed wording")
+        with self.assertRaisesRegex(ValueError, "risk_factors, found 0"):
+            section_ranges(without_body_anchor, "TSLA")
+        duplicated = text + " " + text[start - len("ITEM 1A. RISK FACTORS"):end]
+        with self.assertRaisesRegex(ValueError, "risk_factors, found 2"):
+            section_ranges(duplicated, "TSLA")
+
+    def test_tesla_empty_risk_strata_stay_blank(self):
+        totals = {}
+        rows = audit("TSLA")
+        for row in rows:
+            key = row["accession"]
+            totals[key] = totals.get(key, 0) + row["n"]
+            if row["section"] == "risk_factors":
+                self.assertEqual((row["n"], row["mean_tone"]), (0, ""))
+        self.assertEqual(list(totals.values()), [200, 200, 200])
