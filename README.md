@@ -32,6 +32,7 @@ sampled-sentence counts (a few dozen per filing) make single scores noisy.
 - `fetch_10q.py` / `score_10q.py` - 10-Q pilot under `data/tenq/` (see below)
 - `figures.py`, `figures_news.py`, `figures_10q.py` - the general report figures
 - `audit_10q_sections.py` / `figures_meta_sections.py` - [Meta](report/meta_sections.md) and [Tesla](report/tesla_sections.md) section audits
+- `audit_coverage.py` - [section coverage](report/section_coverage.md) across all 29 cached 10-Qs; verified issuers only, no tone for the rest
 
 ## Two form types, kept separate
 
@@ -42,6 +43,8 @@ average, versus about 40% in the current 8-K sample. These percentages are
 filter hit rates, not measured shares of legal text. The
 [Meta section audit](report/meta_sections.md) shows why that distinction matters:
 risk-factor text can score negatively while rarely matching the keyword filter.
+[Section coverage](report/section_coverage.md) records which issuers have a
+section split we can defend (2 of 10) and why the rest do not.
 A pooled timeline can mistake changes in the mix of forms or sections for
 changes in tone.
 

@@ -1,0 +1,30 @@
+ticker,accession,date,coverage,generic_toc_hits,sections_verified,n_mda,tone_mda,n_risk,tone_risk,note
+AAPL,0000320193-26-000020,2026-07-31,unverified-no-toc-anchor,0,0,,,,,issuer anchor set not reviewed; no section tone reported
+AAPL,0000320193-26-000013,2026-05-01,unverified-no-toc-anchor,0,0,,,,,issuer anchor set not reviewed; no section tone reported
+AAPL,0000320193-26-000006,2026-01-30,unverified-no-toc-anchor,0,0,,,,,issuer anchor set not reviewed; no section tone reported
+MSFT,0001193125-26-436133,2026-10-28,unverified-no-toc-anchor,0,0,,,,,issuer anchor set not reviewed; no section tone reported
+MSFT,0001193125-26-191507,2026-04-29,unverified-no-toc-anchor,0,0,,,,,issuer anchor set not reviewed; no section tone reported
+MSFT,0001193125-26-027207,2026-01-28,unverified-no-toc-anchor,0,0,,,,,issuer anchor set not reviewed; no section tone reported
+JPM,0001628280-26-069523,2026-11-03,unverified-no-toc-anchor,0,0,,,,,issuer anchor set not reviewed; no section tone reported
+JPM,0001628280-26-054343,2026-08-06,unverified-no-toc-anchor,0,0,,,,,issuer anchor set not reviewed; no section tone reported
+JPM,0001628280-26-029344,2026-05-01,unverified-no-toc-anchor,0,0,,,,,issuer anchor set not reviewed; no section tone reported
+XOM,0002115436-26-000020,2026-11-02,unverified-partial-generic-anchors,1,0,,,,,issuer anchor set not reviewed; no section tone reported
+XOM,0000034088-26-000093,2026-08-03,unverified-partial-generic-anchors,1,0,,,,,issuer anchor set not reviewed; no section tone reported
+NVDA,0001045810-26-000075,2026-08-26,unverified-no-toc-anchor,0,0,,,,,issuer anchor set not reviewed; no section tone reported
+NVDA,0001045810-26-000052,2026-05-20,unverified-no-toc-anchor,0,0,,,,,issuer anchor set not reviewed; no section tone reported
+NVDA,0001045810-25-000230,2025-11-19,unverified-no-toc-anchor,0,0,,,,,issuer anchor set not reviewed; no section tone reported
+TSLA,0001628280-26-066775,2026-10-22,verified-no-risk-fragments,2,2,56,0.4423,0,,anchors verified; no fragment falls inside the risk item
+TSLA,0001628280-26-049270,2026-07-23,verified-no-risk-fragments,2,2,60,0.3357,0,,anchors verified; no fragment falls inside the risk item
+TSLA,0001628280-26-026673,2026-04-23,verified-no-risk-fragments,2,2,48,0.2349,0,,anchors verified; no fragment falls inside the risk item
+AMZN,0001018724-26-000040,2026-10-30,unverified-entity-spaced-anchors,0,0,,,,,issuer anchor set not reviewed; no section tone reported
+AMZN,0001018724-26-000026,2026-07-31,unverified-entity-spaced-anchors,0,0,,,,,issuer anchor set not reviewed; no section tone reported
+AMZN,0001018724-26-000014,2026-04-30,unverified-entity-spaced-anchors,0,0,,,,,issuer anchor set not reviewed; no section tone reported
+META,0001628280-26-066773,2026-10-22,verified,4,2,27,0.0550,84,-0.3780,issuer anchors reviewed and tested
+META,0001628280-26-050705,2026-07-30,verified,4,2,27,0.2411,84,-0.2613,issuer anchors reviewed and tested
+META,0001628280-26-028526,2026-04-30,verified,4,2,27,-0.0416,84,-0.3335,issuer anchors reviewed and tested
+JNJ,0000200406-26-000197,2026-10-21,unverified-heading-text-differs,0,0,,,,,issuer anchor set not reviewed; no section tone reported
+JNJ,0000200406-26-000153,2026-07-23,unverified-heading-text-differs,0,0,,,,,issuer anchor set not reviewed; no section tone reported
+JNJ,0000200406-26-000087,2026-04-22,unverified-heading-text-differs,0,0,,,,,issuer anchor set not reviewed; no section tone reported
+BA,0001628280-26-067508,2026-10-27,unverified-entity-spaced-anchors,0,0,,,,,issuer anchor set not reviewed; no section tone reported
+BA,0001628280-26-050038,2026-07-28,unverified-entity-spaced-anchors,0,0,,,,,issuer anchor set not reviewed; no section tone reported
+BA,0001628280-26-026458,2026-04-22,unverified-entity-spaced-anchors,0,0,,,,,issuer anchor set not reviewed; no section tone reported
