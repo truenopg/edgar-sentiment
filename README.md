@@ -18,12 +18,13 @@ worth reading the filing to see what was actually disclosed.
 
 [tone_baseline.md](report/tone_baseline.md) puts a hand-written 258-term finance
 lexicon on the same 7,498 cached sentences. The word list orders filings almost
-independently of finbert (rank correlation +0.13 on 8-Ks, +0.20 on 10-Qs), agrees
-with it on 77% of the sentences where it fires in 10-Qs and on 50% in 8-Ks, and
-the 8-K disagreements sit almost entirely in boilerplate (31% agreement there,
-74% elsewhere). Used as a triage filter it recovers 44% of the 10-Q sentences
-finbert scores most negative at 2.7x the base rate: a screening aid, not a
-replacement.
+independently of finbert (rank correlation +0.11 on 8-Ks, +0.14 on 10-Qs), agrees
+with it on 77% of the sentences where it fires in 10-Qs and 50% in 8-Ks, and the
+8-K disagreements sit almost entirely in boilerplate (31% agreement there, 74%
+elsewhere). Used as a triage filter it recovers 44% of the 10-Q sentences finbert
+scores most negative at 2.7x the base rate: a screening aid, not a replacement.
+Adding negation handling changes almost nothing (53 of 7,498 sentences), so the
+gap is text composition, not polarity logic.
 
 ## What it is not
 

@@ -50,3 +50,19 @@ def test_summary_covers_both_forms():
     tones = [b[2] for b in tenq["buckets"]]
     assert tones == sorted(tones)
     assert eight["triage"]["precision"] > eight["triage"]["base_rate"]
+
+
+def test_negation_flips_polarity():
+    plain = score_sentence("no material loss was recorded")
+    negated = score_sentence("no material loss was recorded", negation=True)
+    assert plain["net_terms"] < 0 and negated["net_terms"] > plain["net_terms"]
+    assert negated["flipped"] >= 1
+    assert score_sentence("loss was recorded", negation=True)["flipped"] == 0
+
+
+def test_negation_variant_barely_moves_the_aggregate():
+    rows = load_sentences()
+    plain = summarise([r for r in rows if r["form"] == "10-Q"], "lexicon")
+    negated = summarise([r for r in rows if r["form"] == "10-Q"], "lexicon_neg")
+    assert negated["centred"]["rate"] > plain["centred"]["rate"]
+    assert negated["centred"]["rate"] - plain["centred"]["rate"] < 0.05
