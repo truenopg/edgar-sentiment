@@ -1,0 +1,259 @@
+term,category
+allege,litigious
+alleged,litigious
+alleges,litigious
+complaint,litigious
+complaints,litigious
+counsel,litigious
+court,litigious
+courts,litigious
+defendant,litigious
+defendants,litigious
+inquiries,litigious
+inquiry,litigious
+plaintiff,litigious
+plaintiffs,litigious
+accrual,negative
+accruals,negative
+adverse,negative
+adverse trends,negative
+adversely,negative
+attrition,negative
+bankruptcy,negative
+breach,negative
+breached,negative
+breaches,negative
+cancellations,negative
+cancelled,negative
+competitive pressures,negative
+constraint,negative
+constraints,negative
+contingencies,negative
+contingent,negative
+cost pressures,negative
+covenant,negative
+covenants,negative
+decline,negative
+declined,negative
+declines,negative
+declining,negative
+decrease,negative
+decreased,negative
+decreases,negative
+decreasing,negative
+default,negative
+defaulted,negative
+defaults,negative
+deficit,negative
+delayed,negative
+delays,negative
+delinquencies,negative
+delinquency,negative
+delisted,negative
+deteriorated,negative
+deteriorating,negative
+deterioration,negative
+disruption,negative
+disruptions,negative
+downgrade,negative
+downgraded,negative
+downturn,negative
+elevated costs,negative
+fine,negative
+fines,negative
+foreclosure,negative
+fraud,negative
+going concern,negative
+goodwill impairment,negative
+headwind,negative
+headwinds,negative
+higher costs,negative
+impaired,negative
+impairment,negative
+impairment charge,negative
+impairment charges,negative
+inflation,negative
+inflationary,negative
+insolvent,negative
+investigation,negative
+investigations,negative
+lawsuit,negative
+lawsuits,negative
+layoff,negative
+layoffs,negative
+legal proceedings,negative
+litigation,negative
+loss,negative
+loss from operations,negative
+losses,negative
+losses from operations,negative
+lost,negative
+margin compression,negative
+material weakness,negative
+missed,negative
+misses,negative
+misstatement,negative
+negative,negative
+negative trends,negative
+net loss,negative
+non-compliance,negative
+noncompliance,negative
+operating loss,negative
+penalties,negative
+penalty,negative
+postpone,negative
+postponed,negative
+pricing pressure,negative
+pricing pressures,negative
+recession,negative
+remediation,negative
+restatement,negative
+restatements,negative
+restructuring,negative
+rising costs,negative
+severance,negative
+shortage,negative
+shortages,negative
+shortfall,negative
+slowdown,negative
+soft,negative
+softening,negative
+softer,negative
+strike,negative
+strikes,negative
+subpoena,negative
+substantial doubt,negative
+suspended,negative
+suspension,negative
+terminated,negative
+termination,negative
+uncertain,negative
+uncertainty,negative
+underperform,negative
+underperformed,negative
+unfavorable,negative
+violation,negative
+violations,negative
+volatile,negative
+volatility,negative
+weak,negative
+weaker,negative
+weakness,negative
+write-down,negative
+write-downs,negative
+accelerate,positive
+accelerated,positive
+acceleration,positive
+achieve,positive
+achieved,positive
+achievement,positive
+adoption,positive
+approval,positive
+approved,positive
+award,positive
+backlog,positive
+bookings,positive
+buyback,positive
+confidence,positive
+confident,positive
+demand,positive
+dividend,positive
+dividends,positive
+efficiencies,positive
+efficiency,positive
+expand,positive
+expanded,positive
+expansion,positive
+favorable,positive
+favorably,positive
+free cash flow,positive
+gain,positive
+gained,positive
+gains,positive
+grew,positive
+grow,positive
+growing,positive
+growth,positive
+improved,positive
+improvement,positive
+improvements,positive
+improving,positive
+increase,positive
+increased,positive
+increases,positive
+innovation,positive
+innovative,positive
+launch,positive
+launched,positive
+launches,positive
+leadership,positive
+leading,positive
+margin expansion,positive
+milestone,positive
+milestones,positive
+momentum,positive
+opportunities,positive
+opportunity,positive
+optimistic,positive
+outperform,positive
+outperformance,positive
+pipeline,positive
+positive,positive
+productivity,positive
+profit,positive
+profitability,positive
+profitable,positive
+profits,positive
+rebound,positive
+record results,positive
+record revenue,positive
+recovered,positive
+recovery,positive
+repurchase,positive
+resilience,positive
+resilient,positive
+return,positive
+returns,positive
+revenue,positive
+revenues,positive
+savings,positive
+shareholder returns,positive
+stability,positive
+stable,positive
+strong,positive
+stronger,positive
+strongest,positive
+success,positive
+successful,positive
+successfully,positive
+upside,positive
+wins,positive
+won,positive
+anticipate,uncertainty
+anticipates,uncertainty
+approximately,uncertainty
+believe,uncertainty
+believes,uncertainty
+could,uncertainty
+estimate,uncertainty
+estimates,uncertainty
+expect,uncertainty
+expects,uncertainty
+forecast,uncertainty
+forecasts,uncertainty
+guidance,uncertainty
+intend,uncertainty
+intends,uncertainty
+may,uncertainty
+might,uncertainty
+outlook,uncertainty
+plan,uncertainty
+plans,uncertainty
+project,uncertainty
+projected,uncertainty
+projects,uncertainty
+seek,uncertainty
+seeking,uncertainty
+seeks,uncertainty
+should,uncertainty
+would,uncertainty

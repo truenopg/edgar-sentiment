@@ -14,6 +14,17 @@ cover-page text, but the score still depends on the mix of sampled text. The int
 strongly negative late-July filing or JPM's negative mid-October one -
 worth reading the filing to see what was actually disclosed.
 
+## Does finbert earn its keep?
+
+[tone_baseline.md](report/tone_baseline.md) puts a hand-written 258-term finance
+lexicon on the same 7,498 cached sentences. The word list orders filings almost
+independently of finbert (rank correlation +0.13 on 8-Ks, +0.20 on 10-Qs), agrees
+with it on 77% of the sentences where it fires in 10-Qs and on 50% in 8-Ks, and
+the 8-K disagreements sit almost entirely in boilerplate (31% agreement there,
+74% elsewhere). Used as a triage filter it recovers 44% of the 10-Q sentences
+finbert scores most negative at 2.7x the base rate: a screening aid, not a
+replacement.
+
 ## What it is not
 
 Not a price signal and not investment advice. Filing tone is descriptive
@@ -33,6 +44,7 @@ sampled-sentence counts (a few dozen per filing) make single scores noisy.
 - `figures.py`, `figures_news.py`, `figures_10q.py` - the general report figures
 - `audit_10q_sections.py` / `figures_meta_sections.py` - [Meta](report/meta_sections.md) and [Tesla](report/tesla_sections.md) section audits
 - `audit_coverage.py` - [section coverage](report/section_coverage.md) across all 29 cached 10-Qs; verified issuers only, no tone for the rest
+- `tone_baseline.py`, `figures_baseline.py`, `data/lexicon_finance.csv` - [finbert vs a 258-term word list](report/tone_baseline.md) on the same cached sentences
 
 ## Two form types, kept separate
 
