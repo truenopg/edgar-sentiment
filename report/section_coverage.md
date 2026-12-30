@@ -38,6 +38,9 @@ issuer whose anchors have not been reviewed.
   absence of measurement is not a measurement of absence.
 - Nothing predictive. Tone scores, not returns.
 
+Verified: 2 of 10 issuers (META, TSLA). The other eight are listed above with
+the reason each one fails, and carry no section tone.
+
 ## Why the line stops here
 
 The portfolio question this line serves is whether filing text carries

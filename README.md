@@ -46,6 +46,7 @@ sampled-sentence counts (a few dozen per filing) make single scores noisy.
 - `audit_10q_sections.py` / `figures_meta_sections.py` - [Meta](report/meta_sections.md) and [Tesla](report/tesla_sections.md) section audits
 - `audit_coverage.py` - [section coverage](report/section_coverage.md) across all 29 cached 10-Qs; verified issuers only, no tone for the rest
 - `tone_baseline.py`, `figures_baseline.py`, `data/lexicon_finance.csv` - [finbert vs a 258-term word list](report/tone_baseline.md) on the same cached sentences
+- `reproduce.py` + `MANIFEST.sha256` - rebuild every table and figure, then check them against the pinned hashes
 
 ## Two form types, kept separate
 
@@ -60,6 +61,25 @@ risk-factor text can score negatively while rarely matching the keyword filter.
 section split we can defend (2 of 10) and why the rest do not.
 A pooled timeline can mistake changes in the mix of forms or sections for
 changes in tone.
+
+## Reproducibility
+
+`MANIFEST.sha256` pins the hash of every file the repo ships. Three commands:
+
+```bash
+python3 reproduce.py --check    # do my files match the manifest?
+python3 reproduce.py --claims   # do the reports still contain the numbers the data gives?
+python3 reproduce.py --build    # rerun the analysis and figures, rewrite the manifest
+```
+
+The inputs are the cached finbert sentence scores and the filing tables, so a
+build re-aggregates rather than re-scores: reproducing the scores themselves
+needs the model weights and a fresh EDGAR download. `--claims` recomputes
+eleven numbers quoted in the reports (fragment counts, filing and sentence
+totals, triage precision and recall, how many issuers have a verified section
+split) and fails if a report no longer contains them. Figure PNGs are hashed
+too, but their bytes depend on the matplotlib version, so a figure mismatch is
+reported as a warning rather than a failure.
 
 ## Data
 
